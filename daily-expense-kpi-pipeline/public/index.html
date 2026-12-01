@@ -3,24 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Expense & KPI Pipeline</title>
+  <title>Daily Expense & KPI Pipeline (LocalStorage)</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --danger: #f87171; --border: #334155; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
-    .container { max-width: 1000px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .container { max-width: 1050px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
     h1 { margin: 0; font-size: 1.5rem; }
-    .btn { background: var(--accent); color: #0f172a; border: 0; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn { background: var(--accent); color: #0f172a; border: 0; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+    .btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn.danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
     .label { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
     .value { font-size: 1.5rem; font-weight: 700; }
-    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    input, select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 20px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
     th { color: var(--muted); font-weight: 600; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    #status { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    #status { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -28,15 +33,32 @@
     <header>
       <div>
         <h1>Daily Expense &amp; KPI Pipeline</h1>
-        <div id="status">Loading metrics...</div>
+        <div id="status">Using browser localStorage (no database required)</div>
       </div>
-      <button class="btn" onclick="runEtl()">Run ETL Now</button>
+      <div class="actions">
+        <button class="btn" onclick="loadSampleData()">Load 30-Day Sample</button>
+        <label class="btn secondary" style="display:inline-block;">
+          Import CSV <input type="file" accept=".csv" style="display:none" onchange="importCsv(event)" />
+        </label>
+        <button class="btn danger" onclick="clearAll()">Clear</button>
+      </div>
     </header>
+
+    <form class="form-row" onsubmit="addExpense(event)">
+      <input type="date" id="f-date" required />
+      <input type="text" id="f-merchant" placeholder="Merchant (e.g. FreshMart)" required />
+      <select id="f-category">
+        <option>Groceries</option><option>Utilities</option><option>Transport</option><option>Healthcare</option>
+        <option>Dining</option><option>Entertainment</option><option>Shopping</option><option>Subscriptions</option>
+      </select>
+      <input type="number" id="f-amount" step="0.01" min="0.01" placeholder="Amount ($)" required />
+      <button class="btn" type="submit">+ Add Expense</button>
+    </form>
 
     <div class="grid">
       <div class="card"><div class="label">Latest Daily Spend</div><div class="value" id="latest-spend">—</div></div>
       <div class="card"><div class="label">7-Day Rolling Avg</div><div class="value" id="rolling-avg">—</div></div>
-      <div class="card"><div class="label">Total Transactions (30d)</div><div class="value" id="tx-total">—</div></div>
+      <div class="card"><div class="label">Total Transactions</div><div class="value" id="tx-total">0</div></div>
       <div class="card"><div class="label">Essential Share</div><div class="value" id="essential-pct">—</div></div>
     </div>
 
@@ -56,50 +78,143 @@
   </div>
 
   <script>
+    const STORAGE_KEY = "daily_expense_kpi_v1";
+    const ESSENTIAL = new Set(["Groceries", "Utilities", "Transport", "Healthcare"]);
     const fmt = (n) => "$" + Number(n).toFixed(2);
-    async function loadKpis() {
-      const status = document.getElementById("status");
-      try {
-        const res = await fetch("/api/kpis");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const rows = data.daily_kpis || [];
-        if (!rows.length) {
-          status.textContent = "Connected. No KPI rows yet — click 'Run ETL Now' or load CSV data.";
-          return;
-        }
-        status.textContent = `Showing ${rows.length} daily KPI records`;
-        const latest = rows[0];
-        const totalTx = rows.reduce((s, r) => s + r.tx_count, 0);
-        const totalAll = rows.reduce((s, r) => s + r.total_spend, 0);
-        const totalEss = rows.reduce((s, r) => s + r.essential_spend, 0);
+    document.getElementById("f-date").value = new Date().toISOString().slice(0, 10);
 
-        document.getElementById("latest-spend").textContent = fmt(latest.total_spend);
-        document.getElementById("rolling-avg").textContent = fmt(latest.rolling_7d_avg);
-        document.getElementById("tx-total").textContent = totalTx;
-        document.getElementById("essential-pct").textContent = totalAll > 0 ? ((totalEss / totalAll) * 100).toFixed(1) + "%" : "0%";
+    function getExpenses() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
 
-        document.getElementById("kpi-body").innerHTML = rows.map(r => `
-          <tr>
-            <td>${r.date}</td>
-            <td class="num">${fmt(r.total_spend)}</td>
-            <td class="num">${r.tx_count}</td>
-            <td class="num">${fmt(r.avg_tx_amount)}</td>
-            <td class="num">${fmt(r.essential_spend)}</td>
-            <td class="num">${fmt(r.rolling_7d_avg)}</td>
-          </tr>
-        `).join("");
-      } catch (err) {
-        status.textContent = "API unavailable or DATABASE_URL not set: " + err.message;
+    function saveExpenses(list) {
+      const seen = new Set();
+      const deduped = [];
+      for (const item of list) {
+        const key = `${item.expense_date}|${item.merchant.toLowerCase()}|${Number(item.amount).toFixed(2)}|${item.category}`;
+        if (!seen.has(key)) { seen.add(key); deduped.push(item); }
       }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(deduped));
+      render();
     }
-    async function runEtl() {
-      document.getElementById("status").textContent = "Running ETL...";
-      const res = await fetch("/api/run-etl", { method: "POST" });
-      if (res.ok) await loadKpis();
-      else document.getElementById("status").textContent = "ETL trigger failed (" + res.status + ")";
+
+    function addExpense(e) {
+      e.preventDefault();
+      const list = getExpenses();
+      list.push({
+        expense_date: document.getElementById("f-date").value,
+        merchant: document.getElementById("f-merchant").value.trim(),
+        category: document.getElementById("f-category").value,
+        amount: parseFloat(document.getElementById("f-amount").value)
+      });
+      saveExpenses(list);
+      e.target.reset();
+      document.getElementById("f-date").value = new Date().toISOString().slice(0, 10);
     }
-    loadKpis();
+
+    function loadSampleData() {
+      const merchants = [
+        ["FreshMart", "Groceries", 18, 95], ["City Electric", "Utilities", 45, 130],
+        ["Metro Transit", "Transport", 4, 25], ["Green Pharmacy", "Healthcare", 12, 65],
+        ["Bistro 24", "Dining", 14, 58], ["StreamBox", "Subscriptions", 10, 20],
+        ["Cinema Hub", "Entertainment", 15, 42], ["Urban Outfit", "Shopping", 22, 110]
+      ];
+      const rows = [];
+      const today = new Date();
+      for (let d = 29; d >= 0; d--) {
+        const dt = new Date(today);
+        dt.setDate(today.getDate() - d);
+        const iso = dt.toISOString().slice(0, 10);
+        const count = 2 + Math.floor(Math.random() * 4);
+        for (let i = 0; i < count; i++) {
+          const [m, c, lo, hi] = merchants[Math.floor(Math.random() * merchants.length)];
+          rows.push({ expense_date: iso, merchant: m, category: c, amount: +(lo + Math.random() * (hi - lo)).toFixed(2) });
+        }
+      }
+      saveExpenses([...getExpenses(), ...rows]);
+    }
+
+    function importCsv(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = reader.result.trim().split(/\r?\n/);
+        const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
+        const idx = (name) => headers.indexOf(name);
+        const imported = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",");
+          const amt = parseFloat(cols[idx("amount")]);
+          if (!cols[idx("expense_date")] || isNaN(amt) || amt <= 0) continue;
+          imported.push({
+            expense_date: cols[idx("expense_date")].trim(),
+            merchant: (cols[idx("merchant")] || "Unknown").trim(),
+            category: (cols[idx("category")] || "Other").trim(),
+            amount: amt
+          });
+        }
+        saveExpenses([...getExpenses(), ...imported]);
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAll() {
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+    }
+
+    function render() {
+      const expenses = getExpenses();
+      const tbody = document.getElementById("kpi-body");
+      const status = document.getElementById("status");
+      if (!expenses.length) {
+        status.textContent = "No expenses in localStorage yet. Click 'Load 30-Day Sample', import a CSV, or add one above.";
+        document.getElementById("latest-spend").textContent = "—";
+        document.getElementById("rolling-avg").textContent = "—";
+        document.getElementById("tx-total").textContent = "0";
+        document.getElementById("essential-pct").textContent = "—";
+        tbody.innerHTML = "";
+        return;
+      }
+
+      const byDate = {};
+      for (const e of expenses) {
+        if (!byDate[e.expense_date]) byDate[e.expense_date] = { date: e.expense_date, total: 0, count: 0, ess: 0 };
+        byDate[e.expense_date].total += Number(e.amount);
+        byDate[e.expense_date].count += 1;
+        if (ESSENTIAL.has(e.category)) byDate[e.expense_date].ess += Number(e.amount);
+      }
+
+      const asc = Object.values(byDate).sort((a, b) => a.date.localeCompare(b.date));
+      for (let i = 0; i < asc.length; i++) {
+        const win = asc.slice(Math.max(0, i - 6), i + 1);
+        asc[i].rolling7 = win.reduce((s, r) => s + r.total, 0) / win.length;
+      }
+      const desc = [...asc].reverse();
+
+      const totalAll = desc.reduce((s, r) => s + r.total, 0);
+      const totalEss = desc.reduce((s, r) => s + r.ess, 0);
+      document.getElementById("latest-spend").textContent = fmt(desc[0].total);
+      document.getElementById("rolling-avg").textContent = fmt(desc[0].rolling7);
+      document.getElementById("tx-total").textContent = expenses.length;
+      document.getElementById("essential-pct").textContent = totalAll > 0 ? ((totalEss / totalAll) * 100).toFixed(1) + "%" : "0%";
+      status.textContent = `Stored ${expenses.length} expenses across ${desc.length} days in browser localStorage`;
+
+      tbody.innerHTML = desc.map(r => `
+        <tr>
+          <td>${r.date}</td>
+          <td class="num">${fmt(r.total)}</td>
+          <td class="num">${r.count}</td>
+          <td class="num">${fmt(r.total / r.count)}</td>
+          <td class="num">${fmt(r.ess)}</td>
+          <td class="num">${fmt(r.rolling7)}</td>
+        </tr>
+      `).join("");
+    }
+
+    render();
   </script>
 </body>
 </html>
