@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.co/vercel.json",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/(.*)", "destination": "/public/$1" }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron-etl",
+      "schedule": "0 2 * * *"
+    }
+  ]
+}

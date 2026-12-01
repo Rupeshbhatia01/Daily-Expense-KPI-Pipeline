@@ -1,0 +1,104 @@
+expense_date,merchant,category,description,amount,payment_method
+2026-11-02,FreshMart,Groceries,Groceries purchase at FreshMart,75.1,Debit Card
+2026-11-02,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,19.4,Credit Card
+2026-11-03,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,15.86,Credit Card
+2026-11-03,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,24.33,Credit Card
+2026-11-04,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,20.95,UPI
+2026-11-04,FreshMart,Groceries,Groceries purchase at FreshMart,76.43,Debit Card
+2026-11-04,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,24.19,Debit Card
+2026-11-05,StreamBox,Subscriptions,Subscriptions purchase at StreamBox,11.01,Cash
+2026-11-05,City Electric,Utilities,Utilities purchase at City Electric,75.51,UPI
+2026-11-05,Bistro 24,Dining,Dining purchase at Bistro 24,49.51,Cash
+2026-11-06,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,17.13,UPI
+2026-11-06,StreamBox,Subscriptions,Subscriptions purchase at StreamBox,15.76,Credit Card
+2026-11-07,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,52.97,Credit Card
+2026-11-07,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,57.92,Cash
+2026-11-08,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,77.94,UPI
+2026-11-08,Metro Transit,Transport,Transport purchase at Metro Transit,11.46,Debit Card
+2026-11-08,Bistro 24,Dining,Dining purchase at Bistro 24,44.88,Credit Card
+2026-11-08,Metro Transit,Transport,Transport purchase at Metro Transit,14.98,Debit Card
+2026-11-09,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,55.39,Debit Card
+2026-11-09,StreamBox,Subscriptions,Subscriptions purchase at StreamBox,18.42,Credit Card
+2026-11-09,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,55.56,UPI
+2026-11-10,Bistro 24,Dining,Dining purchase at Bistro 24,16.91,UPI
+2026-11-10,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,46.74,Cash
+2026-11-10,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,34.57,Debit Card
+2026-11-10,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,51.48,UPI
+2026-11-10,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,39.24,Cash
+2026-11-11,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,64.86,Debit Card
+2026-11-11,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,30.0,Credit Card
+2026-11-11,City Electric,Utilities,Utilities purchase at City Electric,57.99,Debit Card
+2026-11-11,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,31.1,Cash
+2026-11-12,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,68.56,Credit Card
+2026-11-12,City Electric,Utilities,Utilities purchase at City Electric,102.95,UPI
+2026-11-12,StreamBox,Subscriptions,Subscriptions purchase at StreamBox,11.11,Cash
+2026-11-12,Metro Transit,Transport,Transport purchase at Metro Transit,13.26,UPI
+2026-11-12,Metro Transit,Transport,Transport purchase at Metro Transit,14.42,Credit Card
+2026-11-13,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,20.1,Debit Card
+2026-11-13,FreshMart,Groceries,Groceries purchase at FreshMart,64.12,Cash
+2026-11-13,FreshMart,Groceries,Groceries purchase at FreshMart,26.61,UPI
+2026-11-13,Bistro 24,Dining,Dining purchase at Bistro 24,24.54,Debit Card
+2026-11-14,City Electric,Utilities,Utilities purchase at City Electric,107.21,Credit Card
+2026-11-14,Metro Transit,Transport,Transport purchase at Metro Transit,6.26,Cash
+2026-11-15,Bistro 24,Dining,Dining purchase at Bistro 24,37.22,Cash
+2026-11-15,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,61.23,Debit Card
+2026-11-15,Bistro 24,Dining,Dining purchase at Bistro 24,31.56,UPI
+2026-11-16,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,32.65,Debit Card
+2026-11-16,City Electric,Utilities,Utilities purchase at City Electric,73.74,Debit Card
+2026-11-16,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,12.38,Credit Card
+2026-11-16,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,15.57,Credit Card
+2026-11-16,StreamBox,Subscriptions,Subscriptions purchase at StreamBox,10.7,Debit Card
+2026-11-17,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,40.85,Debit Card
+2026-11-17,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,43.38,Cash
+2026-11-17,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,20.14,Credit Card
+2026-11-17,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,24.57,Cash
+2026-11-18,FreshMart,Groceries,Groceries purchase at FreshMart,69.85,Credit Card
+2026-11-18,FreshMart,Groceries,Groceries purchase at FreshMart,49.0,UPI
+2026-11-18,City Electric,Utilities,Utilities purchase at City Electric,66.14,Debit Card
+2026-11-18,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,34.34,Debit Card
+2026-11-18,Bistro 24,Dining,Dining purchase at Bistro 24,34.36,Credit Card
+2026-11-19,City Electric,Utilities,Utilities purchase at City Electric,49.3,Credit Card
+2026-11-19,City Electric,Utilities,Utilities purchase at City Electric,123.74,Debit Card
+2026-11-19,Metro Transit,Transport,Transport purchase at Metro Transit,12.24,Cash
+2026-11-19,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,57.83,Credit Card
+2026-11-19,Metro Transit,Transport,Transport purchase at Metro Transit,11.65,Cash
+2026-11-20,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,47.1,Cash
+2026-11-20,Metro Transit,Transport,Transport purchase at Metro Transit,7.58,Debit Card
+2026-11-20,FreshMart,Groceries,Groceries purchase at FreshMart,62.6,Credit Card
+2026-11-20,StreamBox,Subscriptions,Subscriptions purchase at StreamBox,10.56,Cash
+2026-11-21,FreshMart,Groceries,Groceries purchase at FreshMart,91.98,Credit Card
+2026-11-21,Metro Transit,Transport,Transport purchase at Metro Transit,4.97,Credit Card
+2026-11-21,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,33.4,Debit Card
+2026-11-22,City Electric,Utilities,Utilities purchase at City Electric,80.63,UPI
+2026-11-22,Bistro 24,Dining,Dining purchase at Bistro 24,22.99,UPI
+2026-11-23,Bistro 24,Dining,Dining purchase at Bistro 24,31.41,UPI
+2026-11-23,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,49.82,Credit Card
+2026-11-23,FreshMart,Groceries,Groceries purchase at FreshMart,53.29,Credit Card
+2026-11-24,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,38.81,Debit Card
+2026-11-24,StreamBox,Subscriptions,Subscriptions purchase at StreamBox,18.8,Debit Card
+2026-11-25,Bistro 24,Dining,Dining purchase at Bistro 24,20.94,UPI
+2026-11-25,FreshMart,Groceries,Groceries purchase at FreshMart,69.43,UPI
+2026-11-25,City Electric,Utilities,Utilities purchase at City Electric,124.81,Debit Card
+2026-11-25,Bistro 24,Dining,Dining purchase at Bistro 24,19.08,Credit Card
+2026-11-26,Bistro 24,Dining,Dining purchase at Bistro 24,26.4,Debit Card
+2026-11-26,StreamBox,Subscriptions,Subscriptions purchase at StreamBox,12.03,UPI
+2026-11-26,Urban Outfit,Shopping,Shopping purchase at Urban Outfit,44.1,Credit Card
+2026-11-27,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,37.39,Credit Card
+2026-11-27,FreshMart,Groceries,Groceries purchase at FreshMart,43.68,Debit Card
+2026-11-28,Metro Transit,Transport,Transport purchase at Metro Transit,19.44,Cash
+2026-11-28,FreshMart,Groceries,Groceries purchase at FreshMart,26.61,Debit Card
+2026-11-28,FreshMart,Groceries,Groceries purchase at FreshMart,82.26,Debit Card
+2026-11-28,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,18.44,UPI
+2026-11-29,FreshMart,Groceries,Groceries purchase at FreshMart,87.22,Debit Card
+2026-11-29,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,47.35,UPI
+2026-11-29,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,41.29,Debit Card
+2026-11-29,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,57.82,Debit Card
+2026-11-30,FreshMart,Groceries,Groceries purchase at FreshMart,31.81,UPI
+2026-11-30,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,36.66,Debit Card
+2026-11-30,Bistro 24,Dining,Dining purchase at Bistro 24,21.0,Credit Card
+2026-11-30,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,38.55,Cash
+2026-11-30,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,22.58,Cash
+2026-12-01,Bistro 24,Dining,Dining purchase at Bistro 24,50.1,Debit Card
+2026-12-01,Green Pharmacy,Healthcare,Healthcare purchase at Green Pharmacy,13.25,Debit Card
+2026-12-01,Cinema Hub,Entertainment,Entertainment purchase at Cinema Hub,23.86,Credit Card
+2026-12-01,Bistro 24,Dining,Dining purchase at Bistro 24,29.45,Cash
